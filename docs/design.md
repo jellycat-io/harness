@@ -622,8 +622,8 @@ offers GitHub last, keeping it local unless the user says otherwise.
 
 **The Punaise board.** Punaise (the owner's corkboard, reached through MCP) holds
 a project's plan as cards a session can pick up with no chat. The pitch flow
-looks for its tools, finds the project's workspace, or asks the user to create it
-on the web (no tool creates a workspace or a grant), lays the first milestone's
+looks for its tools, finds the project's workspace or creates it on the user's yes
+(a grant stays the user's, on the web: no tool gives one), lays the first milestone's
 cards, and writes a « Punaise board » section into the project's CLAUDE.md; the
 `child` skill says how the dispatch works from it. All of it is words in the
 skills: no tool here calls Punaise, no project's config names it, and a project

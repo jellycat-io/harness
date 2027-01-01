@@ -112,8 +112,9 @@ names; leave the rest out.
 - **A Punaise workspace**: a section of its own after the rules, « Punaise
   board », short, saying:
   - the workspace's name, that the work is tracked there through the `punaise`
-    MCP tools, and that a session never creates a workspace or a grant. A
-    Punaise tool that fails is reported and the work goes on;
+    MCP tools, and that a session never creates another workspace for the
+    project, nor a grant. A Punaise tool that fails is reported and the work
+    goes on;
   - one card per child, its brief whole and its acceptance criteria checkable;
     a new task is a card first. The dispatch writes the cards, their milestones
     and their dependencies, and starts the first ready one;

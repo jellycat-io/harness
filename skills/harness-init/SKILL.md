@@ -140,9 +140,10 @@ and a check that isn't `bun run check` needs `git config harness.check`.
 
 - First, with Punaise's tools in the session and no workspace named in the
   project's `CLAUDE.md`, offer it a board in one question (« The Punaise
-  board » below). On a yes, write the « Punaise board » section of its
-  `CLAUDE.md` (`project-claude.md` has it), outside the Harness block: without
-  it no later session knows the board is there.
+  board » below). On a yes, create the workspace if there is none, set its
+  columns (that section's third point), and write the « Punaise board » section
+  of its `CLAUDE.md` (`project-claude.md` has it), outside the Harness block:
+  without it no later session knows the board is there.
 - Read the whole diff. The project's own `.claude/settings.json` keys and
   `CLAUDE.md` text must be intact: the project's own rules go above or below
   the Harness block, never inside it.
@@ -233,9 +234,9 @@ skeleton, the harness); the session writes what must be the project's own
    now (Recommended) » first, then « Create the private repository and push
    main ». Only on that answer: `gh repo create <name> --private --source .
    --remote origin`, then `git push -u origin main` (by name). The pre-push
-   hook wants the stamp from step 7. With a Punaise workspace, ask the user to
-   name the new repository in its settings on the web (no tool does): Punaise's
-   `pickup` finds a session's workspace by it.
+   hook wants the stamp from step 7. With a Punaise workspace, set the new
+   repository on it (`update_workspace`): Punaise's `pickup` finds a session's
+   workspace by it. Refused: the grant to name is « Manage the workspace ».
 9. **Fill the board**, when the project has a workspace: « The Punaise
    board », from its third point.
 10. **Become the project's dispatch**, without being asked, when the project
@@ -274,14 +275,28 @@ than this file.
    is connected (<https://punaise.jellycat.fr/docs/setup>), and go on without.
    Tools that ask for a sign-in: the user signs in through `/mcp`.
 2. **Find the workspace**: `list_workspaces`, the one whose `repository` is the
-   project's or whose name is. None: no tool creates a workspace or a grant,
-   both are the user's on the web. Ask it in step 2's call: « It's there: I
-   created the workspace <Name> and gave this client access (Recommended) »,
-   « Go on without a board ». The question says what to do first: create the
-   workspace on punaise.jellycat.fr, name its GitHub repository if it has one
-   already (else step 8 comes back to it), then in Connections, Change access,
-   tick it with every action, Create and Manage the board included (both are
-   off by default). Then `list_workspaces` again.
+   project's or whose name is. None: offer to create it, in step 2's call:
+   « Create the workspace <Name> on Punaise (Recommended) », « Go on without a
+   board ». On a yes, once the name is settled, `create_workspace` with the
+   project's name, its GitHub repository if it has one already (else step 8
+   comes back to it) and the language the user writes in. Give the user the
+   `link` it returns. The client can fill that board at once; only token costs
+   stay « Not measured » until the user ticks « Report token usage » for it.
+   - **Not allowed to create**: the user ticks « Create workspaces » on
+     punaise.jellycat.fr, under Connections, Change access (it is off by
+     default). Say it once, and try again when they say it is ticked.
+   - **Name already taken**: they have that workspace and this client can't see
+     it. Say so, and ask for access to it in the same place, every action
+     ticked, then `list_workspaces` again. Never a second one under another
+     name.
+   - **No `create_workspace` among the tools**: the session is older than the
+     tool. Say that instead of asking, go on without, and tell the user to ask
+     for the project's Punaise board in a new session.
+   - **Any other refusal** (a client opens 20 workspaces at most): say what it
+     says, and go on without.
+
+   Go on with the rest while the user ticks a box. A workspace that comes after
+   step 4 still gets its section in `CLAUDE.md`, in a commit of its own.
 3. **The columns**: a new workspace has Backlog, In progress, Review and Done
    (or their French names). Add Ready after Backlog (`create_column`) and mark
    it (`update_column`, `ready: true`), so what is next is a column and not a

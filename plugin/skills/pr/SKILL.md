@@ -11,7 +11,10 @@ It is merged on the owner's go, never without it.
    it. Take out leftovers: debug output, commented code, a stray file, a doc
    that no longer says what is true. Something unrelated goes on its own branch.
 2. **Review.** A change of code is read by the `reviewer` helper before its
-   commit. Fix what it finds.
+   commit, with what the task must meet given word for word. Fix what it finds.
+   A criterion it calls not met, or could not verify, is ticked only on
+   evidence that came after or that it did not have: the fix and its test, a
+   page checked. Else it stays unticked and is named in the pull request.
 3. **Commit** on a branch, never on the main one: Conventional Commits, one
    subject a commit. Then `harness check`, then push. On this computer a push
    needs the owner's go, asked once with what follows it (the merge, a
@@ -30,7 +33,7 @@ It is merged on the owner's go, never without it.
 6. **See CI's verdict.** Red is yours to fix: read the log, reproduce it, push
    the fix. Never rerun a failure hoping it passes, and never weaken a check.
 7. **Bring the card up to date**, when there is one on a Punaise board: link the
-   pull request, tick each criterion with its evidence (the test's name, the
+   pull request, tick each criterion that is met with its evidence (the test's name, the
    commit's link), tick the checklist, post the handoff, and once CI is green
    move it to review. It stays there: the session that leads moves it to done
    once the pull request is merged.

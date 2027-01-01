@@ -31,7 +31,11 @@ The dispatch, or a Claude Project's coordinator, is the owner's project lead and
 ## How work is done
 
 - One writer per checkout. Two tasks at once take two worktrees or two cloud threads.
-- The `reviewer` helper reads a change of code before its commit: one round, a second only when the first led to a material change. Docs need none. The `architect` helper is for a decision that is hard to undo.
+- The `reviewer` helper reads a change of code before its commit: one round, a second only when the first led to a material change. Docs need none. Give it what the task must meet, word for word (the card's criteria, or the brief's): it answers on each one. The `architect` helper is for a decision that is hard to undo.
+- The session that does the work doesn't change what it must meet. A criterion that looks wrong or out of reach is reported to the opener, or to the owner when there is none, never reworded, dropped or ticked to fit the work.
+- A bug is reproduced before it is fixed, with a test that fails first when one can be written. When you cannot reproduce it but the code or a log shows the cause, fix it and say it was not reproduced. With neither, report what you tried.
+- The same failure twice puts the diagnosis in question: no third try on the same idea. Go back to what the evidence shows (the environment too), ask the `architect`, or stop and report what was tried and what it ruled out.
+- An action outside the checkout whose answer was lost (a push, a merge, a deploy, a pull request, a comment) may have worked: look at what is there before doing it again.
 - Conventional Commits, lowercase subjects. Commit your own files by path, and say so when you see edits that are not yours.
 - With a Punaise board, the card is the brief: claim it at the start, tick its criteria with evidence, leave a handoff and move it to review at the end. The task is the go for all of that on its own card. A Punaise tool that fails is said in a line and the work goes on.
 - The owner's approval is noted on a card, a pull request or a doc as a fact, never quoted: "approved by the owner on 26 December 2026, on the preview". What they say in the conversation stays there.

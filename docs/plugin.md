@@ -128,6 +128,11 @@ run before a merge, not on each push.
   own branch and opens a pull request without asking; the go is for the merge.
 - `harness check` before a push; the `reviewer` reads a code change before its commit, one
   round, a second only when the first led to a material change.
+- The `reviewer` is given what the task must meet and gives a verdict on each criterion: the
+  session that wrote the change doesn't judge alone whether it is met, and changes no criterion.
+- A bug is reproduced before it is fixed. The same failure twice puts the diagnosis in
+  question, with no third try on the same idea. An action whose answer was lost is looked up
+  before it is redone.
 - One writer per checkout. Two tasks at once take two worktrees or two cloud threads.
 - With a Punaise board, the card is the brief: claimed at the start, its criteria ticked with
   evidence, a handoff at the end. It is done once its pull request is merged, and the session
